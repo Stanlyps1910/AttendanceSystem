@@ -36,8 +36,8 @@ const Students = () => {
   const fetchData = async () => {
     try {
       const [studentsRes, classesRes] = await Promise.all([
-        axios.get('/api/students'),
-        axios.get('/api/classes')
+        axios.get('/students'),
+        axios.get('/classes')
       ]);
       setStudents(studentsRes.data);
       setClasses(classesRes.data);
@@ -57,9 +57,9 @@ const Students = () => {
       });
 
       if (editingStudent) {
-        await axios.put(`/api/students/${editingStudent._id}`, data);
+        await axios.put(`/students/${editingStudent._id}`, data);
       } else {
-        await axios.post('/api/students', data);
+        await axios.post('/students', data);
       }
       setShowModal(false);
       setEditingStudent(null);
@@ -72,7 +72,7 @@ const Students = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`/api/students/${id}`);
+      await axios.delete(`/students/${id}`);
       setDeleteConfirm(null);
       fetchData();
     } catch (error) {

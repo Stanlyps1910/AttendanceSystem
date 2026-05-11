@@ -22,7 +22,7 @@ const Dashboard = () => {
 
   const fetchStats = async () => {
     try {
-      const res = await axios.get('/api/attendance/stats');
+      const res = await axios.get('/attendance/stats');
       setStats(res.data);
     } catch (error) {
       console.error(error);

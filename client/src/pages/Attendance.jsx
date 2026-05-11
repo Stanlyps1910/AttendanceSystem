@@ -35,7 +35,7 @@ const Attendance = () => {
 
   const fetchClasses = async () => {
     try {
-      const res = await axios.get('/api/classes');
+      const res = await axios.get('/classes');
       setClasses(res.data);
       if (user?.role === 'teacher' && user?.assignedClass) {
         setSelectedClass(user.assignedClass._id);
@@ -48,7 +48,7 @@ const Attendance = () => {
   const fetchAttendanceData = async () => {
     setLoading(true);
     try {
-      const res = await axios.get(`/api/attendance/class/${selectedClass}/date/${selectedDate}`);
+      const res = await axios.get(`/attendance/class/${selectedClass}/date/${selectedDate}`);
       setStudents(res.data.students);
       setExistingAttendance(res.data.attendance);
 
@@ -82,7 +82,7 @@ const Attendance = () => {
         status: attendanceRecords[studentId]
       }));
 
-      await axios.post('/api/attendance', {
+      await axios.post('/attendance', {
         classId: selectedClass,
         date: selectedDate,
         records

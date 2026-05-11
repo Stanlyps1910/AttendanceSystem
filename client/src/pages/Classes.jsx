@@ -29,8 +29,8 @@ const Classes = () => {
   const fetchData = async () => {
     try {
       const [classesRes, teachersRes] = await Promise.all([
-        axios.get('/api/classes'),
-        axios.get('/api/teachers')
+        axios.get('/classes'),
+        axios.get('/teachers')
       ]);
       setClasses(classesRes.data);
       setTeachers(teachersRes.data);
@@ -45,9 +45,9 @@ const Classes = () => {
     e.preventDefault();
     try {
       if (editingClass) {
-        await axios.put(`/api/classes/${editingClass._id}`, formData);
+        await axios.put(`/classes/${editingClass._id}`, formData);
       } else {
-        await axios.post('/api/classes', formData);
+        await axios.post('/classes', formData);
       }
       setShowModal(false);
       setEditingClass(null);
@@ -60,7 +60,7 @@ const Classes = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`/api/classes/${id}`);
+      await axios.delete(`/classes/${id}`);
       setDeleteConfirm(null);
       fetchData();
     } catch (error) {

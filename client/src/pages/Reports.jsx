@@ -33,7 +33,7 @@ const Reports = () => {
 
   const fetchClasses = async () => {
     try {
-      const res = await axios.get('/api/classes');
+      const res = await axios.get('/classes');
       setClasses(res.data);
     } catch (error) {
       console.error(error);
@@ -42,7 +42,7 @@ const Reports = () => {
 
   const fetchStudents = async () => {
     try {
-      const res = await axios.get('/api/students');
+      const res = await axios.get('/students');
       setStudents(res.data);
     } catch (error) {
       console.error(error);
@@ -59,7 +59,7 @@ const Reports = () => {
         params.endDate = endDate;
       }
 
-      const res = await axios.get('/api/attendance', { params });
+      const res = await axios.get('/attendance', { params });
       setAttendanceData(res.data);
       setStudentReport(null);
     } catch (error) {
@@ -73,7 +73,7 @@ const Reports = () => {
     if (!selectedStudent) return;
     setLoading(true);
     try {
-      const res = await axios.get(`/api/attendance/report/${selectedStudent}`);
+      const res = await axios.get(`/attendance/report/${selectedStudent}`);
       setStudentReport(res.data);
       setAttendanceData([]);
     } catch (error) {
